@@ -474,11 +474,13 @@
         });
       }
 
-      // servicios cards
+      // servicios cards (los marcados como ocultos no se muestran)
       if (Array.isArray(c.servicios) && c.servicios.length) {
+        const visibles = c.servicios.filter(s => !s.oculto);
         const grid = document.getElementById('serviciosGrid');
         grid.textContent = '';
-        c.servicios.forEach((s, i) => {
+        grid.classList.toggle('hidden', !visibles.length);
+        visibles.forEach((s, i) => {
           const card = document.createElement('div');
           card.className = 'rounded-3xl border border-sage-200 bg-white/60 p-8 transition hover:-translate-y-1 hover:shadow-lg hover:shadow-sage-300/40';
           const icon = document.createElement('div');

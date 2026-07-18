@@ -279,6 +279,9 @@
     });
 
     // ── Servicios (lista dinámica) ───────────────────────────────
+    const EYE_ICON = '<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+    const EYE_OFF_ICON = '<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 11 8 11 8a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 1 12s4 8 11 8a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></svg>';
+
     function servicioRow(s = { titulo: '', detalle: '' }) {
       const row = document.createElement('div');
       row.className = 'servicio-row rounded-2xl border border-sage-200 bg-cream-deep/60 p-4';
@@ -294,13 +297,30 @@
               <textarea class="field servicio-detalle" rows="2"></textarea>
             </div>
           </div>
-          <button type="button" class="servicio-del mt-6 rounded-full p-2 text-sage-600 transition hover:bg-red-50 hover:text-red-600" aria-label="Eliminar servicio">
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
-          </button>
+          <div class="mt-6 flex flex-col gap-1">
+            <button type="button" class="servicio-eye rounded-full p-2 text-sage-600 transition hover:bg-sage-200/70" aria-label="Ocultar o mostrar en el sitio"></button>
+            <button type="button" class="servicio-del rounded-full p-2 text-sage-600 transition hover:bg-red-50 hover:text-red-600" aria-label="Eliminar servicio">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+            </button>
+          </div>
         </div>`;
       row.querySelector('.servicio-titulo').value = s.titulo || '';
       row.querySelector('.servicio-detalle').value = s.detalle || '';
       row.querySelector('.servicio-del').addEventListener('click', () => row.remove());
+
+      const eye = row.querySelector('.servicio-eye');
+      function renderOculto() {
+        const oculto = row.dataset.oculto === '1';
+        eye.innerHTML = oculto ? EYE_OFF_ICON : EYE_ICON;
+        eye.title = oculto ? 'Oculto en el sitio — tocá para mostrar' : 'Visible en el sitio — tocá para ocultar';
+        row.classList.toggle('opacity-55', oculto);
+      }
+      row.dataset.oculto = s.oculto ? '1' : '';
+      renderOculto();
+      eye.addEventListener('click', () => {
+        row.dataset.oculto = row.dataset.oculto === '1' ? '' : '1';
+        renderOculto();
+      });
       return row;
     }
 
@@ -313,6 +333,7 @@
         .map(row => ({
           titulo: row.querySelector('.servicio-titulo').value.trim(),
           detalle: row.querySelector('.servicio-detalle').value.trim(),
+          oculto: row.dataset.oculto === '1',
         }))
         .filter(s => s.titulo);
     }

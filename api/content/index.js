@@ -42,6 +42,7 @@ function sanitize(body) {
       .map(s => ({
         titulo: s.titulo.trim().slice(0, 80),
         detalle: typeof s.detalle === 'string' ? s.detalle.trim().slice(0, 300) : '',
+        oculto: Boolean(s.oculto),
       }))
       .slice(0, 8);
   }
