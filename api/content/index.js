@@ -5,6 +5,9 @@ import { getContent, saveContent, DEFAULT_CONTENT } from '../_lib/store.js';
 const TEXT_FIELDS = {
   tagline: 300,
   matricula: 40,
+  sobreMiTitulo: 80,
+  serviciosTitulo: 80,
+  contactoTitulo: 80,
   sobreMi: 4000,
   modalidadPresencial: 400,
   modalidadOnline: 400,

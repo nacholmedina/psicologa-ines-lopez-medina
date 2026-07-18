@@ -205,7 +205,7 @@
     <div class="mx-auto max-w-6xl px-5 md:px-8">
       <div class="reveal">
         <p class="text-sm font-medium uppercase tracking-[0.22em] text-sage-600">Sobre mí</p>
-        <h2 class="mt-2 font-display text-3xl font-semibold text-sage-ink md:text-4xl">Un espacio para vos</h2>
+        <h2 data-f="sobreMiTitulo" class="mt-2 font-display text-3xl font-semibold text-sage-ink md:text-4xl">Un espacio para vos</h2>
         <svg class="mt-4 h-1.5 w-24 text-sage-500" viewBox="0 0 96 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 4 C 20 0, 40 6, 58 2 S 90 4, 94 2"/></svg>
       </div>
 
@@ -243,7 +243,7 @@
     <div class="mx-auto max-w-6xl px-5 md:px-8">
       <div class="reveal">
         <p class="text-sm font-medium uppercase tracking-[0.22em] text-sage-600">Servicios</p>
-        <h2 class="mt-2 font-display text-3xl font-semibold text-sage-ink md:text-4xl">¿Cómo puedo acompañarte?</h2>
+        <h2 data-f="serviciosTitulo" class="mt-2 font-display text-3xl font-semibold text-sage-ink md:text-4xl">¿Cómo puedo acompañarte?</h2>
         <svg class="mt-4 h-1.5 w-24 text-sage-500" viewBox="0 0 96 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 4 C 20 0, 40 6, 58 2 S 90 4, 94 2"/></svg>
       </div>
 
@@ -311,7 +311,7 @@
         <div class="md:flex md:items-end md:justify-between md:gap-8">
           <div>
             <p class="text-sm font-medium uppercase tracking-[0.22em] text-sage-700">Contacto</p>
-            <h2 class="mt-2 font-display text-3xl font-semibold text-sage-ink md:text-4xl">Demos el primer paso</h2>
+            <h2 data-f="contactoTitulo" class="mt-2 font-display text-3xl font-semibold text-sage-ink md:text-4xl">Demos el primer paso</h2>
             <p data-f="contactoNota" class="mt-3 max-w-lg text-[15px] font-light leading-relaxed">Escribime para coordinar una consulta o sacar turno. Respondo a la brevedad.</p>
           </div>
           <a class="js-wa mt-6 inline-flex shrink-0 items-center gap-2.5 rounded-full bg-sage-600 px-7 py-3.5 text-sm font-medium text-cream shadow-sm transition hover:bg-sage-700 md:mt-0" href="https://wa.me/5493585412811?text=%C2%A1Hola%20In%C3%A9s!%20Quiero%20hacer%20una%20consulta." target="_blank" rel="noopener noreferrer">
@@ -429,6 +429,9 @@
     function hydrate(c) {
       setText('tagline', c.tagline);
       setText('matricula', c.matricula);
+      setText('sobreMiTitulo', c.sobreMiTitulo);
+      setText('serviciosTitulo', c.serviciosTitulo);
+      setText('contactoTitulo', c.contactoTitulo);
       setText('ubicacion', c.ubicacion);
       setText('modalidadPresencial', c.modalidadPresencial);
       setText('modalidadOnline', c.modalidadOnline);

@@ -119,6 +119,10 @@
         <h2 class="font-display text-lg font-semibold">Sobre mí</h2>
         <div class="mt-4 space-y-4">
           <div>
+            <label class="lbl" for="f_sobreMiTitulo">Título de la sección</label>
+            <input id="f_sobreMiTitulo" class="field" placeholder="Un espacio para vos">
+          </div>
+          <div>
             <label class="lbl" for="f_sobreMi">Descripción</label>
             <textarea id="f_sobreMi" class="field" rows="8"></textarea>
             <p class="hint">Dejá una línea en blanco para separar párrafos.</p>
@@ -136,6 +140,10 @@
         <div class="flex items-center justify-between">
           <h2 class="font-display text-lg font-semibold">Servicios</h2>
           <button id="addServicio" class="rounded-full bg-sage-500 px-4 py-2 text-xs font-medium text-cream transition hover:bg-sage-600">+ Agregar</button>
+        </div>
+        <div class="mt-4">
+          <label class="lbl" for="f_serviciosTitulo">Título de la sección</label>
+          <input id="f_serviciosTitulo" class="field" placeholder="¿Cómo puedo acompañarte?">
         </div>
         <div id="serviciosList" class="mt-4 space-y-4"></div>
       </section>
@@ -159,6 +167,10 @@
       <section class="rounded-3xl border border-sage-200 bg-white/70 p-6 md:p-7">
         <h2 class="font-display text-lg font-semibold">Contacto y ubicación</h2>
         <div class="mt-4 grid gap-4 sm:grid-cols-2">
+          <div class="sm:col-span-2">
+            <label class="lbl" for="f_contactoTitulo">Título de la sección</label>
+            <input id="f_contactoTitulo" class="field" placeholder="Demos el primer paso">
+          </div>
           <div>
             <label class="lbl" for="f_telefono">Teléfono (como se muestra)</label>
             <input id="f_telefono" class="field" placeholder="358 541 2811">
@@ -210,7 +222,8 @@
     const editorView = $('editorView');
 
     const TEXT_FIELDS = [
-      'tagline', 'matricula', 'sobreMi', 'modalidadPresencial', 'modalidadOnline',
+      'tagline', 'matricula', 'sobreMiTitulo', 'serviciosTitulo', 'contactoTitulo',
+      'sobreMi', 'modalidadPresencial', 'modalidadOnline',
       'contactoNota', 'telefono', 'whatsapp', 'email', 'ubicacion', 'direccion', 'horario',
     ];
 
