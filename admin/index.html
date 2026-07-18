@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Panel — Inés Lopez Medina</title>
+  <meta name="description" content="Panel de administración del sitio de la Lic. Inés Lopez Medina.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#8C9F76">
+
+  <link rel="manifest" href="/admin/manifest.json">
+  <link rel="icon" type="image/png" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Panel Inés">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: { DEFAULT: '#F4F1E8', deep: '#ECE8DA' },
+            sage: {
+              100: '#E9EDDE', 200: '#D8DFC8', 300: '#C4CDB4', 400: '#A9B692',
+              500: '#8C9F76', 600: '#75885F', 700: '#5D6E4B', 800: '#465438', ink: '#26331F',
+            },
+          },
+          fontFamily: {
+            sans: ['Poppins', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            display: ['"Playfair Display"', 'Georgia', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    ::selection { background: #C4CDB4; color: #26331F; }
+    .field { width: 100%; border-radius: 1rem; border: 1px solid #D8DFC8; background: #fff; padding: .7rem 1rem; font-size: .875rem; color: #26331F; outline: none; transition: border-color .2s, box-shadow .2s; }
+    .field:focus { border-color: #8C9F76; box-shadow: 0 0 0 3px rgba(140,159,118,.2); }
+    .field::placeholder { color: #A9B692; }
+    textarea.field { resize: vertical; min-height: 5.5rem; line-height: 1.6; }
+    .lbl { display: block; margin-bottom: .35rem; font-size: .75rem; font-weight: 500; text-transform: uppercase; letter-spacing: .08em; color: #5D6E4B; }
+    .hint { margin-top: .3rem; font-size: .72rem; font-weight: 300; color: #75885F; }
+  </style>
+</head>
+
+<body class="bg-cream font-sans text-sage-ink">
+
+  <!-- ───────── LOGIN ───────── -->
+  <main id="loginView" class="hidden min-h-screen items-center justify-center px-5 py-10">
+    <div class="w-full max-w-sm">
+      <div class="rounded-3xl border border-sage-200 bg-white/70 p-8 shadow-sm">
+        <div class="flex flex-col items-center text-center">
+          <img src="/icon-192.png" alt="Inés Lopez Medina" class="h-20 w-20 rounded-full border-2 border-sage-300">
+          <h1 class="mt-4 font-display text-2xl font-semibold">Panel de Inés</h1>
+          <p class="mt-1 text-sm font-light text-sage-700">Administración del sitio</p>
+        </div>
+        <form id="loginForm" class="mt-7 space-y-4">
+          <div>
+            <label class="lbl" for="loginEmail">Email</label>
+            <input id="loginEmail" type="email" class="field" autocomplete="username" required>
+          </div>
+          <div>
+            <label class="lbl" for="loginPassword">Contraseña</label>
+            <input id="loginPassword" type="password" class="field" autocomplete="current-password" required>
+          </div>
+          <p id="loginError" class="hidden text-sm font-medium text-red-600"></p>
+          <button id="loginBtn" type="submit" class="w-full rounded-full bg-sage-500 py-3 font-medium text-cream transition hover:bg-sage-600 disabled:opacity-60">Iniciar sesión</button>
+        </form>
+      </div>
+      <p class="mt-6 text-center text-xs font-light text-sage-600"><a href="/" class="underline">← Volver al sitio</a></p>
+    </div>
+  </main>
+
+  <!-- ───────── EDITOR ───────── -->
+  <div id="editorView" class="hidden">
+    <header class="sticky top-0 z-40 border-b border-sage-200/80 bg-cream/90 backdrop-blur-md">
+      <div class="mx-auto flex h-16 max-w-3xl items-center justify-between px-5">
+        <div class="flex items-center gap-3">
+          <img src="/icon-192.png" alt="" class="h-9 w-9 rounded-full border border-sage-300">
+          <div class="leading-tight">
+            <p class="font-display text-base font-semibold">Panel de Inés</p>
+            <p class="text-[11px] font-light text-sage-600">Editá los textos de tu sitio</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <a href="/" target="_blank" rel="noopener" class="rounded-full border border-sage-300 px-4 py-2 text-xs font-medium text-sage-700 transition hover:bg-sage-200/60">Ver sitio</a>
+          <button id="logoutBtn" class="rounded-full px-3 py-2 text-xs font-medium text-sage-600 transition hover:text-sage-800">Salir</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-3xl space-y-6 px-5 pb-36 pt-6">
+
+      <!-- Textos principales -->
+      <section class="rounded-3xl border border-sage-200 bg-white/70 p-6 md:p-7">
+        <h2 class="font-display text-lg font-semibold">Presentación</h2>
+        <div class="mt-4 space-y-4">
+          <div>
+            <label class="lbl" for="f_tagline">Frase de bienvenida</label>
+            <textarea id="f_tagline" class="field" rows="3"></textarea>
+            <p class="hint">Es el texto que aparece debajo de tu nombre en la portada.</p>
+          </div>
+          <div>
+            <label class="lbl" for="f_matricula">Matrícula</label>
+            <input id="f_matricula" class="field" placeholder="M.P. 16431">
+          </div>
+        </div>
+      </section>
+
+      <!-- Sobre mí -->
+      <section class="rounded-3xl border border-sage-200 bg-white/70 p-6 md:p-7">
+        <h2 class="font-display text-lg font-semibold">Sobre mí</h2>
+        <div class="mt-4 space-y-4">
+          <div>
+            <label class="lbl" for="f_sobreMi">Descripción</label>
+            <textarea id="f_sobreMi" class="field" rows="8"></textarea>
+            <p class="hint">Dejá una línea en blanco para separar párrafos.</p>
+          </div>
+          <div>
+            <label class="lbl" for="f_experiencia">Experiencia (una por línea)</label>
+            <textarea id="f_experiencia" class="field" rows="6"></textarea>
+            <p class="hint">Cada línea aparece como un punto en la lista "Experiencia".</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Servicios -->
+      <section class="rounded-3xl border border-sage-200 bg-white/70 p-6 md:p-7">
+        <div class="flex items-center justify-between">
+          <h2 class="font-display text-lg font-semibold">Servicios</h2>
+          <button id="addServicio" class="rounded-full bg-sage-500 px-4 py-2 text-xs font-medium text-cream transition hover:bg-sage-600">+ Agregar</button>
+        </div>
+        <div id="serviciosList" class="mt-4 space-y-4"></div>
+      </section>
+
+      <!-- Modalidad -->
+      <section class="rounded-3xl border border-sage-200 bg-white/70 p-6 md:p-7">
+        <h2 class="font-display text-lg font-semibold">Modalidad de atención</h2>
+        <div class="mt-4 grid gap-4 sm:grid-cols-2">
+          <div>
+            <label class="lbl" for="f_modalidadPresencial">Presencial</label>
+            <textarea id="f_modalidadPresencial" class="field" rows="3"></textarea>
+          </div>
+          <div>
+            <label class="lbl" for="f_modalidadOnline">Online</label>
+            <textarea id="f_modalidadOnline" class="field" rows="3"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contacto -->
+      <section class="rounded-3xl border border-sage-200 bg-white/70 p-6 md:p-7">
+        <h2 class="font-display text-lg font-semibold">Contacto y ubicación</h2>
+        <div class="mt-4 grid gap-4 sm:grid-cols-2">
+          <div>
+            <label class="lbl" for="f_telefono">Teléfono (como se muestra)</label>
+            <input id="f_telefono" class="field" placeholder="358 541 2811">
+          </div>
+          <div>
+            <label class="lbl" for="f_whatsapp">WhatsApp (con código de país)</label>
+            <input id="f_whatsapp" class="field" placeholder="5493585412811">
+            <p class="hint">Solo números: 549 + código de área + número.</p>
+          </div>
+          <div>
+            <label class="lbl" for="f_email">Email</label>
+            <input id="f_email" type="email" class="field" placeholder="ineslmedina3@gmail.com">
+          </div>
+          <div>
+            <label class="lbl" for="f_ubicacion">Ciudad</label>
+            <input id="f_ubicacion" class="field" placeholder="Río Cuarto, Córdoba">
+          </div>
+          <div>
+            <label class="lbl" for="f_direccion">Dirección del consultorio (opcional)</label>
+            <input id="f_direccion" class="field" placeholder="Calle 123, Río Cuarto">
+          </div>
+          <div>
+            <label class="lbl" for="f_horario">Horarios (opcional)</label>
+            <input id="f_horario" class="field" placeholder="Lunes a viernes de 9 a 18 h">
+          </div>
+          <div class="sm:col-span-2">
+            <label class="lbl" for="f_contactoNota">Mensaje de la sección contacto</label>
+            <textarea id="f_contactoNota" class="field" rows="2"></textarea>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- save bar -->
+    <div class="fixed inset-x-0 bottom-0 z-40 border-t border-sage-200 bg-cream/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md">
+      <div class="mx-auto flex max-w-3xl items-center justify-between gap-4 px-5 py-4">
+        <p id="saveStatus" class="text-sm font-light text-sage-700"></p>
+        <button id="saveBtn" class="rounded-full bg-sage-600 px-8 py-3 text-sm font-medium text-cream shadow-sm transition hover:bg-sage-700 disabled:opacity-60">Guardar cambios</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API = '/api';
+    const TOKEN_KEY = 'ines_admin_token';
+
+    const $ = id => document.getElementById(id);
+    const loginView = $('loginView');
+    const editorView = $('editorView');
+
+    const TEXT_FIELDS = [
+      'tagline', 'matricula', 'sobreMi', 'modalidadPresencial', 'modalidadOnline',
+      'contactoNota', 'telefono', 'whatsapp', 'email', 'ubicacion', 'direccion', 'horario',
+    ];
+
+    function token() { return localStorage.getItem(TOKEN_KEY); }
+
+    function showLogin() {
+      loginView.classList.remove('hidden');
+      loginView.classList.add('flex');
+      editorView.classList.add('hidden');
+    }
+
+    function showEditor() {
+      loginView.classList.add('hidden');
+      loginView.classList.remove('flex');
+      editorView.classList.remove('hidden');
+    }
+
+    // ── Login ────────────────────────────────────────────────────
+    $('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = $('loginBtn');
+      const err = $('loginError');
+      err.classList.add('hidden');
+      btn.disabled = true;
+      btn.textContent = 'Ingresando…';
+      try {
+        const r = await fetch(API + '/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: $('loginEmail').value.trim(), password: $('loginPassword').value }),
+        });
+        const data = await r.json().catch(() => ({}));
+        if (!r.ok || !data.token) {
+          err.textContent = data.error || 'No se pudo iniciar sesión.';
+          err.classList.remove('hidden');
+          return;
+        }
+        localStorage.setItem(TOKEN_KEY, data.token);
+        showEditor();
+        await loadContent();
+      } catch {
+        err.textContent = 'Error de conexión. Probá de nuevo.';
+        err.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Iniciar sesión';
+      }
+    });
+
+    $('logoutBtn').addEventListener('click', () => {
+      localStorage.removeItem(TOKEN_KEY);
+      showLogin();
+    });
+
+    // ── Servicios (lista dinámica) ───────────────────────────────
+    function servicioRow(s = { titulo: '', detalle: '' }) {
+      const row = document.createElement('div');
+      row.className = 'servicio-row rounded-2xl border border-sage-200 bg-cream-deep/60 p-4';
+      row.innerHTML = `
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex-1 space-y-3">
+            <div>
+              <label class="lbl">Título</label>
+              <input class="field servicio-titulo">
+            </div>
+            <div>
+              <label class="lbl">Descripción</label>
+              <textarea class="field servicio-detalle" rows="2"></textarea>
+            </div>
+          </div>
+          <button type="button" class="servicio-del mt-6 rounded-full p-2 text-sage-600 transition hover:bg-red-50 hover:text-red-600" aria-label="Eliminar servicio">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+          </button>
+        </div>`;
+      row.querySelector('.servicio-titulo').value = s.titulo || '';
+      row.querySelector('.servicio-detalle').value = s.detalle || '';
+      row.querySelector('.servicio-del').addEventListener('click', () => row.remove());
+      return row;
+    }
+
+    $('addServicio').addEventListener('click', () => {
+      $('serviciosList').appendChild(servicioRow());
+    });
+
+    function readServicios() {
+      return [...document.querySelectorAll('.servicio-row')]
+        .map(row => ({
+          titulo: row.querySelector('.servicio-titulo').value.trim(),
+          detalle: row.querySelector('.servicio-detalle').value.trim(),
+        }))
+        .filter(s => s.titulo);
+    }
+
+    // ── Cargar / guardar contenido ───────────────────────────────
+    function fillForm(c) {
+      TEXT_FIELDS.forEach(f => { const el = $('f_' + f); if (el) el.value = c[f] || ''; });
+      $('f_experiencia').value = Array.isArray(c.experiencia) ? c.experiencia.join('\n') : '';
+      const list = $('serviciosList');
+      list.textContent = '';
+      (Array.isArray(c.servicios) ? c.servicios : []).forEach(s => list.appendChild(servicioRow(s)));
+    }
+
+    async function loadContent() {
+      setStatus('Cargando…');
+      try {
+        const r = await fetch(API + '/content', { cache: 'no-store' });
+        const data = await r.json();
+        fillForm(data.content || {});
+        setStatus('');
+      } catch {
+        setStatus('No se pudo cargar el contenido.', true);
+      }
+    }
+
+    function setStatus(msg, isError) {
+      const el = $('saveStatus');
+      el.textContent = msg;
+      el.className = 'text-sm ' + (isError ? 'font-medium text-red-600' : 'font-light text-sage-700');
+    }
+
+    $('saveBtn').addEventListener('click', async () => {
+      const btn = $('saveBtn');
+      btn.disabled = true;
+      setStatus('Guardando…');
+
+      const payload = {};
+      TEXT_FIELDS.forEach(f => { payload[f] = $('f_' + f).value; });
+      payload.experiencia = $('f_experiencia').value.split('\n').map(l => l.trim()).filter(Boolean);
+      payload.servicios = readServicios();
+
+      try {
+        const r = await fetch(API + '/content', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token() },
+          body: JSON.stringify(payload),
+        });
+        if (r.status === 401) {
+          localStorage.removeItem(TOKEN_KEY);
+          showLogin();
+          return;
+        }
+        if (!r.ok) throw new Error();
+        const data = await r.json();
+        fillForm(data.content || payload);
+        setStatus('✓ Cambios guardados');
+        setTimeout(() => setStatus(''), 3500);
+      } catch {
+        setStatus('No se pudo guardar. Probá de nuevo.', true);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    // ── Inicio ───────────────────────────────────────────────────
+    if (token()) {
+      showEditor();
+      loadContent();
+    } else {
+      showLogin();
+    }
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/admin/sw.js', { scope: '/admin/' }).catch(() => {});
+    }
+  </script>
+</body>
+</html>

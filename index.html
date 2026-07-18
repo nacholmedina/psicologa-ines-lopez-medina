@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lic. Inés Lopez Medina — Psicóloga | Río Cuarto, Córdoba</title>
+  <meta name="description" content="Lic. en Psicología Inés Lopez Medina (M.P. 16431). Terapia presencial en Río Cuarto y online. Orientación psicoanalítica. Atención a jóvenes y adultos.">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Lic. Inés Lopez Medina — Psicóloga">
+  <meta property="og:description" content="Terapia presencial en Río Cuarto y online. Orientación psicoanalítica. Atención a jóvenes y adultos. M.P. 16431.">
+  <meta property="og:image" content="/images/og.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: { DEFAULT: '#F4F1E8', deep: '#ECE8DA' },
+            sage: {
+              100: '#E9EDDE',
+              200: '#D8DFC8',
+              300: '#C4CDB4',
+              400: '#A9B692',
+              500: '#8C9F76',
+              600: '#75885F',
+              700: '#5D6E4B',
+              800: '#465438',
+              ink: '#26331F',
+            },
+          },
+          fontFamily: {
+            sans: ['Poppins', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            display: ['"Playfair Display"', 'Georgia', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    ::selection { background: #C4CDB4; color: #26331F; }
+    body { -webkit-font-smoothing: antialiased; }
+
+    .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      html { scroll-behavior: auto; }
+    }
+
+    /* Mobile menu hamburger → X */
+    .burger span { display: block; width: 22px; height: 2px; background: #465438; border-radius: 2px; transition: transform .3s ease, opacity .3s ease; }
+    .burger span + span { margin-top: 5px; }
+    .burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .burger.open span:nth-child(2) { opacity: 0; }
+    .burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    #mobileMenu { transition: opacity .25s ease, transform .25s ease; }
+    #mobileMenu.hidden-menu { opacity: 0; transform: translateY(-8px); pointer-events: none; }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Psychologist",
+    "name": "Lic. Inés Lopez Medina",
+    "description": "Psicóloga con orientación psicoanalítica. Atención a jóvenes y adultos, presencial en Río Cuarto y online.",
+    "telephone": "+54-358-541-2811",
+    "email": "ineslmedina3@gmail.com",
+    "address": { "@type": "PostalAddress", "addressLocality": "Río Cuarto", "addressRegion": "Córdoba", "addressCountry": "AR" },
+    "image": "/images/og.png"
+  }
+  </script>
+</head>
+
+<body class="bg-cream font-sans text-[#4A5442]">
+
+  <!-- ───────────────────────── NAV ───────────────────────── -->
+  <header class="fixed inset-x-0 top-0 z-50 border-b border-sage-200/70 bg-cream/85 backdrop-blur-md">
+    <nav class="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 md:h-20 md:px-8">
+      <a href="#inicio" class="flex items-center gap-3">
+        <img src="/icon-192.png" alt="Inés Lopez Medina" class="h-10 w-10 rounded-full border border-sage-300">
+        <span class="leading-tight">
+          <span class="block font-display text-lg font-semibold text-sage-ink md:text-xl">Inés Lopez Medina</span>
+          <span class="block text-[11px] uppercase tracking-[0.18em] text-sage-600">Lic. en Psicología</span>
+        </span>
+      </a>
+
+      <div class="hidden items-center gap-8 text-sm font-medium text-sage-800 md:flex">
+        <a href="#inicio" class="transition hover:text-sage-600">Inicio</a>
+        <a href="#sobre-mi" class="transition hover:text-sage-600">Sobre mí</a>
+        <a href="#servicios" class="transition hover:text-sage-600">Servicios</a>
+        <a href="#contacto" class="rounded-full bg-sage-500 px-5 py-2.5 text-cream transition hover:bg-sage-600">Contacto</a>
+      </div>
+
+      <button id="menuBtn" class="burger p-2 md:hidden" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+
+    <div id="mobileMenu" class="hidden-menu absolute inset-x-0 top-full border-b border-sage-200 bg-cream px-6 pb-6 pt-2 shadow-lg md:hidden">
+      <a href="#inicio" class="block border-b border-sage-200/60 py-3.5 font-medium text-sage-800">Inicio</a>
+      <a href="#sobre-mi" class="block border-b border-sage-200/60 py-3.5 font-medium text-sage-800">Sobre mí</a>
+      <a href="#servicios" class="block border-b border-sage-200/60 py-3.5 font-medium text-sage-800">Servicios</a>
+      <a href="#contacto" class="mt-4 block rounded-full bg-sage-500 py-3 text-center font-medium text-cream">Contacto</a>
+    </div>
+  </header>
+
+  <!-- ───────────────────────── HERO ───────────────────────── -->
+  <section id="inicio" class="relative overflow-hidden pt-28 md:pt-36">
+    <!-- botanical: big branch top-left -->
+    <svg class="pointer-events-none absolute -left-8 -top-4 h-48 w-48 text-sage-400/70 md:h-72 md:w-72" viewBox="0 0 220 220" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M10 210 C 60 160, 110 105, 185 20"/>
+      <path d="M60 155 Q 20 150 8 112 Q 48 116 60 155 Z"/>
+      <path d="M78 136 Q 86 96 126 84 Q 118 126 78 136 Z"/>
+      <path d="M112 100 Q 74 92 66 54 Q 106 60 112 100 Z"/>
+      <path d="M132 78 Q 140 40 180 30 Q 172 70 132 78 Z"/>
+    </svg>
+    <!-- wavy contour lines right -->
+    <svg class="pointer-events-none absolute -right-10 top-1/3 hidden h-[28rem] w-40 text-sage-400/50 md:block" viewBox="0 0 160 450" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M160 10 C 60 110, 60 210, 160 310"/>
+      <path d="M160 40 C 84 122, 84 198, 160 280"/>
+      <path d="M160 70 C 108 134, 108 186, 160 250"/>
+      <path d="M160 100 C 132 146, 132 174, 160 220"/>
+      <path d="M160 340 C 90 390, 90 430, 160 480"/>
+      <path d="M160 370 C 114 402, 114 428, 160 460"/>
+    </svg>
+
+    <div class="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-16 md:grid-cols-2 md:gap-8 md:px-8 md:pb-24">
+      <!-- text -->
+      <div class="relative z-10 pt-6 md:pt-0">
+        <div class="flex items-center gap-4 sm:gap-6 md:block">
+          <div class="min-w-0 flex-1">
+            <p class="text-sm font-medium uppercase tracking-[0.22em] text-sage-600">Lic. en Psicología</p>
+            <h1 class="mt-3 font-display text-4xl font-semibold leading-[1.04] text-sage-ink sm:text-5xl md:text-6xl lg:text-7xl">
+              Inés<br>Lopez<br>Medina
+            </h1>
+            <span data-f="matricula" class="mt-5 inline-block rounded-full bg-sage-500 px-6 py-2 text-sm font-medium tracking-wide text-cream">M.P. 16431</span>
+          </div>
+          <!-- foto (solo mobile): al lado del nombre, como en el flyer -->
+          <div class="relative w-36 shrink-0 sm:w-48 md:hidden">
+            <div class="absolute inset-0 translate-x-2 translate-y-2 rounded-full border-2 border-sage-400/60"></div>
+            <div class="relative aspect-square overflow-hidden rounded-full bg-gradient-to-b from-sage-200 to-sage-300">
+              <img src="/images/ines-cut.png" alt="Lic. Inés Lopez Medina, psicóloga" class="h-full w-full object-cover object-top" fetchpriority="high">
+            </div>
+          </div>
+        </div>
+
+        <p data-f="tagline" class="mt-6 max-w-md text-[15px] font-light leading-relaxed text-[#4A5442] md:text-base">
+          Espacio de escucha y acompañamiento psicológico para jóvenes y adultos, con atención presencial en Río Cuarto y online.
+        </p>
+
+        <!-- chips -->
+        <div class="mt-6 flex flex-wrap gap-3 text-[13px] font-medium text-sage-800">
+          <span class="inline-flex items-center gap-2 rounded-full border border-sage-300 bg-cream-deep px-4 py-2">
+            <svg class="h-4 w-4 text-sage-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span data-f="ubicacion">Río Cuarto, Córdoba</span>
+          </span>
+          <span class="inline-flex items-center gap-2 rounded-full border border-sage-300 bg-cream-deep px-4 py-2">
+            <svg class="h-4 w-4 text-sage-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="5" width="15" height="14" rx="2"/><path d="m23 7-7 5 7 5V7z"/></svg>
+            Atención online
+          </span>
+        </div>
+
+        <!-- CTAs -->
+        <div class="mt-8 flex flex-wrap gap-4">
+          <a class="js-wa inline-flex items-center gap-2.5 rounded-full bg-sage-500 px-7 py-3.5 text-sm font-medium text-cream shadow-sm transition hover:bg-sage-600" href="https://wa.me/5493585412811?text=%C2%A1Hola%20In%C3%A9s!%20Quiero%20hacer%20una%20consulta." target="_blank" rel="noopener noreferrer">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+            Escribime por WhatsApp
+          </a>
+          <a href="#sobre-mi" class="inline-flex items-center rounded-full border-2 border-sage-500 px-7 py-3.5 text-sm font-medium text-sage-700 transition hover:bg-sage-500 hover:text-cream">Conocé más</a>
+        </div>
+      </div>
+
+      <!-- photo (desktop) -->
+      <div class="relative mx-auto hidden w-full max-w-sm md:block md:max-w-md">
+        <!-- offset decorative ring -->
+        <div class="absolute inset-0 translate-x-4 translate-y-4 rounded-full border-2 border-sage-400/60"></div>
+        <div class="relative aspect-square overflow-hidden rounded-full bg-gradient-to-b from-sage-200 to-sage-300">
+          <img src="/images/ines-cut.png" alt="Lic. Inés Lopez Medina, psicóloga" class="h-full w-full object-cover object-top" fetchpriority="high">
+        </div>
+        <!-- small leaf accent -->
+        <svg class="absolute -bottom-6 -left-8 h-24 w-24 rotate-[160deg] text-sage-500/70" viewBox="0 0 220 220" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+          <path d="M10 210 C 60 160, 110 105, 185 20"/>
+          <path d="M78 136 Q 86 96 126 84 Q 118 126 78 136 Z"/>
+          <path d="M112 100 Q 74 92 66 54 Q 106 60 112 100 Z"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── SOBRE MÍ ───────────────────────── -->
+  <section id="sobre-mi" class="scroll-mt-24 bg-cream-deep/70 py-20 md:py-28">
+    <div class="mx-auto max-w-6xl px-5 md:px-8">
+      <div class="reveal">
+        <p class="text-sm font-medium uppercase tracking-[0.22em] text-sage-600">Sobre mí</p>
+        <h2 class="mt-2 font-display text-3xl font-semibold text-sage-ink md:text-4xl">Un espacio para vos</h2>
+        <svg class="mt-4 h-1.5 w-24 text-sage-500" viewBox="0 0 96 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 4 C 20 0, 40 6, 58 2 S 90 4, 94 2"/></svg>
+      </div>
+
+      <div class="mt-10 grid gap-10 md:grid-cols-5 md:gap-12">
+        <div id="sobreMiText" class="reveal space-y-5 text-[15px] font-light leading-relaxed md:col-span-3 md:text-base">
+          <p>Cuento con experiencia en el desarrollo e implementación de intervenciones en salud mental en ámbitos comunitarios, educativos y clínicos. He participado en proyectos territoriales vinculados a consumos problemáticos junto a SEDRONAR y en actividades comunitarias como voluntaria en Cruz Roja Argentina.</p>
+          <p>Asimismo, me desempeñé como disertante en charlas de salud mental en instituciones educativas y realicé prácticas profesionales en contextos clínicos y escolares, incluyendo la participación en equipos de orientación escolar.</p>
+        </div>
+
+        <div class="reveal md:col-span-2">
+          <div class="rounded-3xl border border-sage-300/70 bg-sage-300/30 p-7 md:p-8">
+            <h3 class="font-display text-xl font-semibold text-sage-ink">Experiencia</h3>
+            <ul id="experienciaList" class="mt-5 space-y-3.5 text-sm font-light leading-snug">
+              <li class="flex gap-3"><svg class="mt-0.5 h-4 w-4 shrink-0 text-sage-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Proyectos territoriales sobre consumos problemáticos junto a SEDRONAR</span></li>
+              <li class="flex gap-3"><svg class="mt-0.5 h-4 w-4 shrink-0 text-sage-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Voluntariado comunitario en Cruz Roja Argentina</span></li>
+              <li class="flex gap-3"><svg class="mt-0.5 h-4 w-4 shrink-0 text-sage-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Disertante en charlas de salud mental en instituciones educativas</span></li>
+              <li class="flex gap-3"><svg class="mt-0.5 h-4 w-4 shrink-0 text-sage-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Prácticas profesionales en contextos clínicos y escolares</span></li>
+              <li class="flex gap-3"><svg class="mt-0.5 h-4 w-4 shrink-0 text-sage-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Participación en equipos de orientación escolar</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── SERVICIOS ───────────────────────── -->
+  <section id="servicios" class="relative scroll-mt-24 overflow-hidden py-20 md:py-28">
+    <svg class="pointer-events-none absolute -right-8 -top-8 h-40 w-40 rotate-[100deg] text-sage-400/50 md:h-56 md:w-56" viewBox="0 0 220 220" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M10 210 C 60 160, 110 105, 185 20"/>
+      <path d="M60 155 Q 20 150 8 112 Q 48 116 60 155 Z"/>
+      <path d="M112 100 Q 74 92 66 54 Q 106 60 112 100 Z"/>
+      <path d="M132 78 Q 140 40 180 30 Q 172 70 132 78 Z"/>
+    </svg>
+
+    <div class="mx-auto max-w-6xl px-5 md:px-8">
+      <div class="reveal">
+        <p class="text-sm font-medium uppercase tracking-[0.22em] text-sage-600">Servicios</p>
+        <h2 class="mt-2 font-display text-3xl font-semibold text-sage-ink md:text-4xl">¿Cómo puedo acompañarte?</h2>
+        <svg class="mt-4 h-1.5 w-24 text-sage-500" viewBox="0 0 96 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 4 C 20 0, 40 6, 58 2 S 90 4, 94 2"/></svg>
+      </div>
+
+      <div id="serviciosGrid" class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <!-- card 1 -->
+        <div class="reveal rounded-3xl border border-sage-200 bg-white/60 p-8 transition hover:-translate-y-1 hover:shadow-lg hover:shadow-sage-300/40">
+          <div class="flex h-14 w-14 items-center justify-center rounded-full bg-sage-300/60 text-sage-800">
+            <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </div>
+          <h3 class="mt-5 font-display text-xl font-semibold text-sage-ink">Terapia individual</h3>
+          <p class="mt-2.5 text-sm font-light leading-relaxed">Un espacio de escucha personalizado, presencial en Río Cuarto u online desde donde estés.</p>
+        </div>
+        <!-- card 2 -->
+        <div class="reveal rounded-3xl border border-sage-200 bg-white/60 p-8 transition hover:-translate-y-1 hover:shadow-lg hover:shadow-sage-300/40">
+          <div class="flex h-14 w-14 items-center justify-center rounded-full bg-sage-300/60 text-sage-800">
+            <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 5v4a7 7 0 0 0 14 0V5"/></svg>
+          </div>
+          <h3 class="mt-5 font-display text-xl font-semibold text-sage-ink">Orientación psicoanalítica</h3>
+          <p class="mt-2.5 text-sm font-light leading-relaxed">Abordaje clínico con orientación psicoanalítica, respetando los tiempos de cada persona.</p>
+        </div>
+        <!-- card 3 -->
+        <div class="reveal rounded-3xl border border-sage-200 bg-white/60 p-8 transition hover:-translate-y-1 hover:shadow-lg hover:shadow-sage-300/40 sm:col-span-2 lg:col-span-1">
+          <div class="flex h-14 w-14 items-center justify-center rounded-full bg-sage-300/60 text-sage-800">
+            <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h3 class="mt-5 font-display text-xl font-semibold text-sage-ink">Atención a jóvenes y adultos</h3>
+          <p class="mt-2.5 text-sm font-light leading-relaxed">Acompañamiento en las distintas etapas de la vida y sus desafíos.</p>
+        </div>
+      </div>
+
+      <!-- modalidad -->
+      <div id="modalidad" class="mt-16 grid gap-6 sm:grid-cols-2">
+        <div class="reveal rounded-3xl bg-sage-300/40 p-8">
+          <div class="flex items-center gap-4">
+            <div class="flex h-12 w-12 items-center justify-center rounded-full bg-cream text-sage-700">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <h3 class="font-display text-xl font-semibold text-sage-ink">Presencial</h3>
+          </div>
+          <p data-f="modalidadPresencial" class="mt-4 text-sm font-light leading-relaxed">Sesiones en consultorio en la ciudad de Río Cuarto, Córdoba.</p>
+        </div>
+        <div class="reveal rounded-3xl bg-sage-300/40 p-8">
+          <div class="flex items-center gap-4">
+            <div class="flex h-12 w-12 items-center justify-center rounded-full bg-cream text-sage-700">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="5" width="15" height="14" rx="2"/><path d="m23 7-7 5 7 5V7z"/></svg>
+            </div>
+            <h3 class="font-display text-xl font-semibold text-sage-ink">Online</h3>
+          </div>
+          <p data-f="modalidadOnline" class="mt-4 text-sm font-light leading-relaxed">Sesiones por videollamada, con la misma calidez que un encuentro presencial.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── CONTACTO ───────────────────────── -->
+  <section id="contacto" class="relative scroll-mt-24 overflow-hidden pb-20 pt-4 md:pb-28">
+    <svg class="pointer-events-none absolute -left-10 bottom-0 hidden h-[22rem] w-36 rotate-180 text-sage-400/40 md:block" viewBox="0 0 160 450" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M160 10 C 60 110, 60 210, 160 310"/>
+      <path d="M160 40 C 84 122, 84 198, 160 280"/>
+      <path d="M160 70 C 108 134, 108 186, 160 250"/>
+    </svg>
+
+    <div class="mx-auto max-w-6xl px-5 md:px-8">
+      <div class="reveal rounded-[2.5rem] bg-sage-300/50 p-8 md:p-14">
+        <div class="md:flex md:items-end md:justify-between md:gap-8">
+          <div>
+            <p class="text-sm font-medium uppercase tracking-[0.22em] text-sage-700">Contacto</p>
+            <h2 class="mt-2 font-display text-3xl font-semibold text-sage-ink md:text-4xl">Demos el primer paso</h2>
+            <p data-f="contactoNota" class="mt-3 max-w-lg text-[15px] font-light leading-relaxed">Escribime para coordinar una consulta o sacar turno. Respondo a la brevedad.</p>
+          </div>
+          <a class="js-wa mt-6 inline-flex shrink-0 items-center gap-2.5 rounded-full bg-sage-600 px-7 py-3.5 text-sm font-medium text-cream shadow-sm transition hover:bg-sage-700 md:mt-0" href="https://wa.me/5493585412811?text=%C2%A1Hola%20In%C3%A9s!%20Quiero%20hacer%20una%20consulta." target="_blank" rel="noopener noreferrer">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+            Enviar WhatsApp
+          </a>
+        </div>
+
+        <div class="mt-10 grid gap-4 sm:grid-cols-3">
+          <a class="js-tel flex items-center gap-4 rounded-2xl bg-cream/80 p-5 transition hover:bg-cream" href="tel:+543585412811">
+            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-sage-500 text-cream">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div class="min-w-0">
+              <p class="text-[11px] font-medium uppercase tracking-wider text-sage-700">Teléfono</p>
+              <p data-f="telefono" class="truncate text-sm font-medium text-sage-ink">358 541 2811</p>
+            </div>
+          </a>
+          <a class="js-mail flex items-center gap-4 rounded-2xl bg-cream/80 p-5 transition hover:bg-cream" href="mailto:ineslmedina3@gmail.com">
+            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-sage-500 text-cream">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </div>
+            <div class="min-w-0">
+              <p class="text-[11px] font-medium uppercase tracking-wider text-sage-700">Email</p>
+              <p data-f="email" class="truncate text-sm font-medium text-sage-ink">ineslmedina3@gmail.com</p>
+            </div>
+          </a>
+          <div class="flex items-center gap-4 rounded-2xl bg-cream/80 p-5">
+            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-sage-500 text-cream">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div class="min-w-0">
+              <p class="text-[11px] font-medium uppercase tracking-wider text-sage-700">Ubicación</p>
+              <p class="truncate text-sm font-medium text-sage-ink"><span data-f="ubicacion">Río Cuarto, Córdoba</span></p>
+              <p data-f="direccion" class="hidden truncate text-xs font-light text-sage-800"></p>
+            </div>
+          </div>
+        </div>
+
+        <p data-f="horario" class="mt-6 hidden text-center text-sm font-light text-sage-800"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── FOOTER ───────────────────────── -->
+  <footer class="bg-sage-ink py-12 text-cream/90">
+    <div class="mx-auto max-w-6xl px-5 md:px-8">
+      <div class="flex flex-col items-center gap-6 text-center md:flex-row md:justify-between md:text-left">
+        <div>
+          <p class="font-display text-2xl font-semibold text-cream">Inés Lopez Medina</p>
+          <p class="mt-1 text-sm font-light text-cream/70">Lic. en Psicología · <span data-f="matricula">M.P. 16431</span></p>
+        </div>
+        <div class="flex gap-7 text-sm font-light">
+          <a href="#inicio" class="transition hover:text-cream">Inicio</a>
+          <a href="#sobre-mi" class="transition hover:text-cream">Sobre mí</a>
+          <a href="#servicios" class="transition hover:text-cream">Servicios</a>
+          <a href="#contacto" class="transition hover:text-cream">Contacto</a>
+        </div>
+      </div>
+      <div class="mt-8 border-t border-cream/15 pt-6 text-center text-xs font-light text-cream/60">
+        © <span id="year"></span> Lic. Inés Lopez Medina — <span data-f="ubicacion">Río Cuarto, Córdoba</span>. Todos los derechos reservados.
+      </div>
+    </div>
+  </footer>
+
+  <!-- floating WhatsApp -->
+  <a class="js-wa fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-black/20 transition hover:scale-105" href="https://wa.me/5493585412811?text=%C2%A1Hola%20In%C3%A9s!%20Quiero%20hacer%20una%20consulta." target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp">
+    <svg class="h-7 w-7" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+  </a>
+
+  <script>
+    // ── Mobile menu ──────────────────────────────────────────────
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    function closeMenu() {
+      menuBtn.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      mobileMenu.classList.add('hidden-menu');
+    }
+    menuBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = menuBtn.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+      mobileMenu.classList.toggle('hidden-menu', !open);
+    });
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+    document.addEventListener('click', (e) => {
+      if (!mobileMenu.contains(e.target) && !menuBtn.contains(e.target)) closeMenu();
+    });
+
+    // ── Reveal on scroll ─────────────────────────────────────────
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ── Editable content hydration ───────────────────────────────
+    const SERVICE_ICONS = [
+      '<svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>',
+      '<svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 5v4a7 7 0 0 0 14 0V5"/></svg>',
+      '<svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+      '<svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="5" width="15" height="14" rx="2"/><path d="m23 7-7 5 7 5V7z"/></svg>',
+      '<svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
+    ];
+    const CHECK_ICON = '<svg class="mt-0.5 h-4 w-4 shrink-0 text-sage-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+
+    function setText(field, value) {
+      if (typeof value !== 'string' || !value.trim()) return;
+      document.querySelectorAll('[data-f="' + field + '"]').forEach(el => { el.textContent = value; });
+    }
+
+    function hydrate(c) {
+      setText('tagline', c.tagline);
+      setText('matricula', c.matricula);
+      setText('ubicacion', c.ubicacion);
+      setText('modalidadPresencial', c.modalidadPresencial);
+      setText('modalidadOnline', c.modalidadOnline);
+      setText('contactoNota', c.contactoNota);
+      setText('telefono', c.telefono);
+      setText('email', c.email);
+
+      // optional lines
+      ['direccion', 'horario'].forEach(f => {
+        const v = (c[f] || '').trim();
+        document.querySelectorAll('[data-f="' + f + '"]').forEach(el => {
+          el.textContent = v;
+          el.classList.toggle('hidden', !v);
+        });
+      });
+
+      // sobre mí paragraphs
+      if (typeof c.sobreMi === 'string' && c.sobreMi.trim()) {
+        const box = document.getElementById('sobreMiText');
+        box.textContent = '';
+        c.sobreMi.split(/\n\s*\n|\n/).map(t => t.trim()).filter(Boolean).forEach(t => {
+          const p = document.createElement('p');
+          p.textContent = t;
+          box.appendChild(p);
+        });
+      }
+
+      // experiencia list
+      if (Array.isArray(c.experiencia) && c.experiencia.length) {
+        const ul = document.getElementById('experienciaList');
+        ul.textContent = '';
+        c.experiencia.forEach(item => {
+          const li = document.createElement('li');
+          li.className = 'flex gap-3';
+          li.innerHTML = CHECK_ICON;
+          const span = document.createElement('span');
+          span.textContent = String(item);
+          li.appendChild(span);
+          ul.appendChild(li);
+        });
+      }
+
+      // servicios cards
+      if (Array.isArray(c.servicios) && c.servicios.length) {
+        const grid = document.getElementById('serviciosGrid');
+        grid.textContent = '';
+        c.servicios.forEach((s, i) => {
+          const card = document.createElement('div');
+          card.className = 'rounded-3xl border border-sage-200 bg-white/60 p-8 transition hover:-translate-y-1 hover:shadow-lg hover:shadow-sage-300/40';
+          const icon = document.createElement('div');
+          icon.className = 'flex h-14 w-14 items-center justify-center rounded-full bg-sage-300/60 text-sage-800';
+          icon.innerHTML = SERVICE_ICONS[i % SERVICE_ICONS.length];
+          const h3 = document.createElement('h3');
+          h3.className = 'mt-5 font-display text-xl font-semibold text-sage-ink';
+          h3.textContent = s.titulo || '';
+          const p = document.createElement('p');
+          p.className = 'mt-2.5 text-sm font-light leading-relaxed';
+          p.textContent = s.detalle || '';
+          card.append(icon, h3, p);
+          grid.appendChild(card);
+        });
+      }
+
+      // contact links
+      const digits = String(c.whatsapp || '').replace(/\D/g, '');
+      if (digits) {
+        const msg = encodeURIComponent('¡Hola Inés! Quiero hacer una consulta.');
+        document.querySelectorAll('.js-wa').forEach(a => { a.href = 'https://wa.me/' + digits + '?text=' + msg; });
+      }
+      const tel = String(c.telefono || '').replace(/\D/g, '');
+      if (tel) {
+        document.querySelectorAll('.js-tel').forEach(a => { a.href = 'tel:+54' + tel; });
+      }
+      if (typeof c.email === 'string' && c.email.includes('@')) {
+        document.querySelectorAll('.js-mail').forEach(a => { a.href = 'mailto:' + c.email.trim(); });
+      }
+    }
+
+    fetch('/api/content', { cache: 'no-store' })
+      .then(r => (r.ok ? r.json() : null))
+      .then(data => { if (data && data.content) hydrate(data.content); })
+      .catch(() => {});
+  </script>
+</body>
+</html>
