@@ -47,6 +47,7 @@
     textarea.field { resize: vertical; min-height: 5.5rem; line-height: 1.6; }
     .lbl { display: block; margin-bottom: .35rem; font-size: .75rem; font-weight: 500; text-transform: uppercase; letter-spacing: .08em; color: #5D6E4B; }
     .hint { margin-top: .3rem; font-size: .72rem; font-weight: 300; color: #75885F; }
+    .wfit { width: auto; }
   </style>
 </head>
 
@@ -94,9 +95,15 @@
           <button id="logoutBtn" class="rounded-full px-3 py-2 text-xs font-medium text-sage-600 transition hover:text-sage-800">Salir</button>
         </div>
       </div>
+      <div class="mx-auto flex max-w-3xl gap-1.5 px-5 pb-2.5">
+        <button data-tab="contenido" class="rounded-full bg-sage-500 px-4 py-1.5 text-xs font-medium text-cream">Contenido</button>
+        <button data-tab="agenda" class="rounded-full px-4 py-1.5 text-xs font-medium text-sage-700 transition hover:bg-sage-200/60">Agenda</button>
+        <button data-tab="disponibilidad" class="rounded-full px-4 py-1.5 text-xs font-medium text-sage-700 transition hover:bg-sage-200/60">Disponibilidad</button>
+      </div>
     </header>
 
-    <main class="mx-auto max-w-3xl space-y-6 px-5 pb-36 pt-6">
+    <main class="mx-auto max-w-3xl px-5 pb-36 pt-6">
+     <div id="tab-contenido" class="space-y-6">
 
       <!-- Textos principales -->
       <section class="rounded-3xl border border-sage-200 bg-white/70 p-6 md:p-7">
@@ -202,10 +209,143 @@
           </div>
         </div>
       </section>
+     </div>
+
+     <!-- ═════════ PESTAÑA AGENDA ═════════ -->
+     <div id="tab-agenda" class="hidden space-y-6">
+      <section class="rounded-3xl border border-sage-200 bg-white/70 p-6 md:p-7">
+        <h2 class="font-display text-lg font-semibold">Link para pacientes</h2>
+        <p class="hint">Compartí este link para que tus pacientes saquen turno solos.</p>
+        <div class="mt-3 flex flex-wrap gap-2">
+          <input id="shareUrl" class="field" style="flex:1 1 12rem" readonly>
+          <button id="copyLink" class="rounded-full bg-sage-500 px-5 py-2.5 text-xs font-medium text-cream transition hover:bg-sage-600">Copiar</button>
+          <button id="shareWa" class="inline-flex items-center gap-1.5 rounded-full border border-sage-300 px-4 py-2.5 text-xs font-medium text-sage-700 transition hover:bg-sage-200/60">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+            Compartir
+          </button>
+        </div>
+      </section>
+
+      <section class="rounded-3xl border border-sage-200 bg-white/70 p-6 md:p-7">
+        <div class="flex items-center justify-between">
+          <button id="agPrev" class="rounded-full p-2.5 text-sage-700 transition hover:bg-sage-200/60" aria-label="Mes anterior">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <div class="text-center">
+            <h2 id="agTitle" class="font-display text-lg font-semibold capitalize text-sage-ink"></h2>
+            <button id="agToday" class="text-[11px] font-medium uppercase tracking-wider text-sage-600 hover:text-sage-800">Hoy</button>
+          </div>
+          <button id="agNext" class="rounded-full p-2.5 text-sage-700 transition hover:bg-sage-200/60" aria-label="Mes siguiente">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+        <div class="mt-4 grid grid-cols-7 gap-1 text-center text-[11px] font-medium uppercase tracking-wider text-sage-600">
+          <span>Lu</span><span>Ma</span><span>Mi</span><span>Ju</span><span>Vi</span><span>Sá</span><span>Do</span>
+        </div>
+        <div id="agGrid" class="mt-2 grid grid-cols-7 gap-1.5"></div>
+      </section>
+
+      <section class="rounded-3xl border border-sage-200 bg-white/70 p-6 md:p-7">
+        <div class="flex items-center justify-between gap-3">
+          <h2 id="dayTitle" class="font-display text-lg font-semibold text-sage-ink"></h2>
+          <button id="newTurno" class="shrink-0 rounded-full bg-sage-500 px-4 py-2 text-xs font-medium text-cream transition hover:bg-sage-600">+ Agendar</button>
+        </div>
+
+        <div id="turnoForm" class="mt-4 hidden rounded-2xl border border-sage-200 bg-cream-deep/60 p-4">
+          <div class="grid gap-3 sm:grid-cols-2">
+            <div>
+              <label class="lbl" for="t_hora">Hora</label>
+              <input id="t_hora" type="time" class="field">
+            </div>
+            <div>
+              <label class="lbl" for="t_duracion">Duración (min)</label>
+              <input id="t_duracion" type="number" min="10" max="240" step="5" class="field">
+            </div>
+            <div>
+              <label class="lbl" for="t_nombre">Nombre del paciente</label>
+              <input id="t_nombre" class="field" maxlength="100">
+            </div>
+            <div>
+              <label class="lbl" for="t_telefono">Teléfono (opcional)</label>
+              <input id="t_telefono" type="tel" class="field" maxlength="30">
+            </div>
+            <div>
+              <label class="lbl" for="t_modalidad">Modalidad</label>
+              <select id="t_modalidad" class="field">
+                <option value="presencial">Presencial</option>
+                <option value="online">Online</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="lbl" for="t_notas">Notas (opcional)</label>
+              <input id="t_notas" class="field" maxlength="500">
+            </div>
+          </div>
+          <p id="t_error" class="mt-2 hidden text-sm font-medium text-red-600"></p>
+          <div class="mt-3 flex gap-2">
+            <button id="saveTurno" class="rounded-full bg-sage-600 px-5 py-2.5 text-xs font-medium text-cream transition hover:bg-sage-700 disabled:opacity-60">Agendar turno</button>
+            <button id="cancelForm" class="rounded-full border border-sage-300 px-4 py-2.5 text-xs font-medium text-sage-700 transition hover:bg-sage-200/60">Cerrar</button>
+          </div>
+        </div>
+
+        <div id="dayList" class="mt-4 space-y-3"></div>
+      </section>
+     </div>
+
+     <!-- ═════════ PESTAÑA DISPONIBILIDAD ═════════ -->
+     <div id="tab-disponibilidad" class="hidden space-y-6">
+      <section class="rounded-3xl border border-sage-200 bg-white/70 p-6 md:p-7">
+        <h2 class="font-display text-lg font-semibold">Configuración</h2>
+        <div class="mt-4 grid gap-4 sm:grid-cols-2">
+          <div>
+            <label class="lbl" for="d_slot">Duración de cada turno</label>
+            <select id="d_slot" class="field">
+              <option value="30">30 minutos</option>
+              <option value="40">40 minutos</option>
+              <option value="45">45 minutos</option>
+              <option value="50">50 minutos</option>
+              <option value="60">60 minutos</option>
+              <option value="90">90 minutos</option>
+            </select>
+          </div>
+          <div>
+            <label class="lbl" for="d_window">Se pueden reservar turnos hasta</label>
+            <select id="d_window" class="field">
+              <option value="7">7 días adelante</option>
+              <option value="15">15 días adelante</option>
+              <option value="30">30 días adelante</option>
+              <option value="60">60 días adelante</option>
+              <option value="90">90 días adelante</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="rounded-3xl border border-sage-200 bg-white/70 p-6 md:p-7">
+        <h2 class="font-display text-lg font-semibold">Horarios semanales</h2>
+        <p class="hint">Agregá franjas de atención por día y elegí la modalidad de cada una. Un día sin franjas queda sin atención.</p>
+        <div id="weeklyList" class="mt-4 space-y-3"></div>
+      </section>
+
+      <section class="rounded-3xl border border-sage-200 bg-white/70 p-6 md:p-7">
+        <h2 class="font-display text-lg font-semibold">Días libres</h2>
+        <p class="hint">Bloqueá fechas puntuales: vacaciones, feriados, congresos.</p>
+        <div class="mt-3 flex flex-wrap gap-2">
+          <input id="d_offdate" type="date" class="field" style="flex:1 1 10rem">
+          <button id="addOff" class="rounded-full bg-sage-500 px-5 py-2.5 text-xs font-medium text-cream transition hover:bg-sage-600">Agregar</button>
+        </div>
+        <div id="offList" class="mt-3 flex flex-wrap gap-2"></div>
+      </section>
+
+      <div class="flex items-center justify-between gap-4">
+        <p id="dispoStatus" class="text-sm font-light text-sage-700"></p>
+        <button id="saveDispo" class="rounded-full bg-sage-600 px-8 py-3 text-sm font-medium text-cream shadow-sm transition hover:bg-sage-700 disabled:opacity-60">Guardar disponibilidad</button>
+      </div>
+     </div>
     </main>
 
     <!-- save bar -->
-    <div class="fixed inset-x-0 bottom-0 z-40 border-t border-sage-200 bg-cream/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md">
+    <div id="saveBar" class="fixed inset-x-0 bottom-0 z-40 border-t border-sage-200 bg-cream/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md">
       <div class="mx-auto flex max-w-3xl items-center justify-between gap-4 px-5 py-4">
         <p id="saveStatus" class="text-sm font-light text-sage-700"></p>
         <button id="saveBtn" class="rounded-full bg-sage-600 px-8 py-3 text-sm font-medium text-cream shadow-sm transition hover:bg-sage-700 disabled:opacity-60">Guardar cambios</button>
@@ -396,6 +536,403 @@
       } finally {
         btn.disabled = false;
       }
+    });
+
+    // ══════════ PESTAÑAS ══════════
+    const TABS = ['contenido', 'agenda', 'disponibilidad'];
+    let dispoLoaded = false, agendaLoaded = false;
+
+    function showTab(name) {
+      TABS.forEach(t => {
+        $('tab-' + t).classList.toggle('hidden', t !== name);
+        document.querySelector(`[data-tab="${t}"]`).className = t === name
+          ? 'rounded-full bg-sage-500 px-4 py-1.5 text-xs font-medium text-cream'
+          : 'rounded-full px-4 py-1.5 text-xs font-medium text-sage-700 transition hover:bg-sage-200/60';
+      });
+      $('saveBar').classList.toggle('hidden', name !== 'contenido');
+      if (name === 'disponibilidad' && !dispoLoaded) loadDispo();
+      if (name === 'agenda' && !agendaLoaded) initAgenda();
+    }
+    TABS.forEach(t => document.querySelector(`[data-tab="${t}"]`).addEventListener('click', () => showTab(t)));
+
+    // ══════════ DISPONIBILIDAD ══════════
+    const DAY_ORDER = [1, 2, 3, 4, 5, 6, 0];
+    const DAY_NAMES = { 0: 'Domingo', 1: 'Lunes', 2: 'Martes', 3: 'Miércoles', 4: 'Jueves', 5: 'Viernes', 6: 'Sábado' };
+    let offDays = [];
+
+    function rangeRow(r = { start: '09:00', end: '17:00', modalidad: 'ambas' }) {
+      const row = document.createElement('div');
+      row.className = 'range-row flex flex-wrap items-center gap-2';
+      row.innerHTML = `
+        <input type="time" class="field wfit r-start">
+        <span class="text-xs text-sage-600">a</span>
+        <input type="time" class="field wfit r-end">
+        <select class="field wfit r-mod">
+          <option value="ambas">Online y presencial</option>
+          <option value="online">Solo online</option>
+          <option value="presencial">Solo presencial</option>
+        </select>
+        <button type="button" class="r-del rounded-full p-2 text-sage-600 transition hover:bg-red-50 hover:text-red-600" aria-label="Quitar franja">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>`;
+      row.querySelector('.r-start').value = r.start;
+      row.querySelector('.r-end').value = r.end;
+      row.querySelector('.r-mod').value = r.modalidad || 'ambas';
+      row.querySelector('.r-del').addEventListener('click', () => {
+        const card = row.closest('[data-day]');
+        row.remove();
+        updateDayEmpty(card);
+      });
+      return row;
+    }
+
+    function updateDayEmpty(card) {
+      card.querySelector('.day-empty').classList.toggle('hidden', card.querySelectorAll('.range-row').length > 0);
+    }
+
+    function renderWeekly(weekly) {
+      const list = $('weeklyList');
+      list.textContent = '';
+      DAY_ORDER.forEach(d => {
+        const card = document.createElement('div');
+        card.dataset.day = d;
+        card.className = 'rounded-2xl border border-sage-200 bg-cream-deep/60 p-4';
+        card.innerHTML = `
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-semibold text-sage-ink">${DAY_NAMES[d]}</h3>
+            <button type="button" class="add-range rounded-full border border-sage-300 px-3 py-1.5 text-xs font-medium text-sage-700 transition hover:bg-sage-200/60">+ Franja</button>
+          </div>
+          <p class="day-empty mt-2 text-xs font-light text-sage-600">Sin atención este día.</p>
+          <div class="ranges mt-2 space-y-2"></div>`;
+        const ranges = card.querySelector('.ranges');
+        (weekly[d] || weekly[String(d)] || []).forEach(r => ranges.appendChild(rangeRow(r)));
+        updateDayEmpty(card);
+        card.querySelector('.add-range').addEventListener('click', () => {
+          ranges.appendChild(rangeRow());
+          updateDayEmpty(card);
+        });
+        list.appendChild(card);
+      });
+    }
+
+    function renderOffDays() {
+      const wrap = $('offList');
+      wrap.textContent = '';
+      offDays.sort().forEach(d => {
+        const chip = document.createElement('span');
+        chip.className = 'inline-flex items-center gap-2 rounded-full bg-sage-300/60 px-3 py-1.5 text-xs font-medium text-sage-800';
+        const [y, m, dd] = d.split('-');
+        chip.textContent = `${dd}/${m}/${y}`;
+        const x = document.createElement('button');
+        x.type = 'button';
+        x.className = 'text-sage-700 hover:text-red-600';
+        x.textContent = '✕';
+        x.setAttribute('aria-label', 'Quitar día libre');
+        x.addEventListener('click', () => { offDays = offDays.filter(o => o !== d); renderOffDays(); });
+        chip.appendChild(x);
+        wrap.appendChild(chip);
+      });
+      if (!offDays.length) {
+        const p = document.createElement('span');
+        p.className = 'text-xs font-light text-sage-600';
+        p.textContent = 'No hay días bloqueados.';
+        wrap.appendChild(p);
+      }
+    }
+
+    $('addOff').addEventListener('click', () => {
+      const v = $('d_offdate').value;
+      if (v && !offDays.includes(v)) { offDays.push(v); renderOffDays(); }
+      $('d_offdate').value = '';
+    });
+
+    async function loadDispo() {
+      dispoLoaded = true;
+      try {
+        const r = await fetch(API + '/agenda/settings', { headers: { Authorization: 'Bearer ' + token() }, cache: 'no-store' });
+        if (r.status === 401) { localStorage.removeItem(TOKEN_KEY); showLogin(); return; }
+        const { settings } = await r.json();
+        $('d_slot').value = String(settings.slotMinutes);
+        $('d_window').value = String(settings.bookingWindowDays);
+        offDays = settings.offDays || [];
+        renderWeekly(settings.weekly || {});
+        renderOffDays();
+      } catch {
+        $('dispoStatus').textContent = 'No se pudo cargar la disponibilidad.';
+      }
+    }
+
+    $('saveDispo').addEventListener('click', async () => {
+      const weekly = {};
+      document.querySelectorAll('#weeklyList [data-day]').forEach(card => {
+        weekly[card.dataset.day] = [...card.querySelectorAll('.range-row')]
+          .map(row => ({
+            start: row.querySelector('.r-start').value,
+            end: row.querySelector('.r-end').value,
+            modalidad: row.querySelector('.r-mod').value,
+          }))
+          .filter(r => r.start && r.end && r.start < r.end);
+      });
+      const payload = {
+        slotMinutes: Number($('d_slot').value),
+        bookingWindowDays: Number($('d_window').value),
+        weekly,
+        offDays,
+      };
+      const btn = $('saveDispo');
+      btn.disabled = true;
+      $('dispoStatus').textContent = 'Guardando…';
+      try {
+        const r = await fetch(API + '/agenda/settings', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token() },
+          body: JSON.stringify(payload),
+        });
+        if (r.status === 401) { localStorage.removeItem(TOKEN_KEY); showLogin(); return; }
+        if (!r.ok) throw new Error();
+        const { settings } = await r.json();
+        offDays = settings.offDays || [];
+        renderWeekly(settings.weekly || {});
+        renderOffDays();
+        $('dispoStatus').textContent = '✓ Disponibilidad guardada';
+        setTimeout(() => { $('dispoStatus').textContent = ''; }, 3500);
+        agendaLoaded = false; // que la agenda se recargue con los nuevos horarios
+      } catch {
+        $('dispoStatus').textContent = 'No se pudo guardar. Probá de nuevo.';
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    // ══════════ AGENDA ══════════
+    const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+    const DIAS_SEM = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+    const pad2 = n => String(n).padStart(2, '0');
+    const dkey = (y, m, d) => `${y}-${pad2(m + 1)}-${pad2(d)}`;
+    let agYear, agMonth, agSel = null, agTurnos = [], defaultDur = 50;
+
+    function initAgenda() {
+      agendaLoaded = true;
+      const n = new Date();
+      agYear = n.getFullYear();
+      agMonth = n.getMonth();
+      agSel = dkey(agYear, agMonth, n.getDate());
+      $('shareUrl').value = location.origin + '/turnos';
+      fetch(API + '/agenda/settings', { headers: { Authorization: 'Bearer ' + token() }, cache: 'no-store' })
+        .then(r => (r.ok ? r.json() : null))
+        .then(d => { if (d) { defaultDur = d.settings.slotMinutes; $('t_duracion').value = defaultDur; } })
+        .catch(() => {});
+      loadAgendaMonth();
+    }
+
+    async function loadAgendaMonth() {
+      const from = dkey(agYear, agMonth, 1);
+      const to = dkey(agYear, agMonth, new Date(agYear, agMonth + 1, 0).getDate());
+      try {
+        const r = await fetch(`${API}/agenda/turnos?from=${from}&to=${to}`, { headers: { Authorization: 'Bearer ' + token() }, cache: 'no-store' });
+        if (r.status === 401) { localStorage.removeItem(TOKEN_KEY); showLogin(); return; }
+        agTurnos = (await r.json()).turnos || [];
+      } catch {
+        agTurnos = [];
+      }
+      renderAgCal();
+      renderDay();
+    }
+
+    function renderAgCal() {
+      $('agTitle').textContent = `${MESES[agMonth]} ${agYear}`;
+      const grid = $('agGrid');
+      grid.textContent = '';
+      const offset = (new Date(agYear, agMonth, 1).getDay() + 6) % 7; // lunes primero
+      const last = new Date(agYear, agMonth + 1, 0).getDate();
+      const n = new Date();
+      const todayKey = dkey(n.getFullYear(), n.getMonth(), n.getDate());
+
+      for (let i = 0; i < offset; i++) grid.appendChild(document.createElement('div'));
+      for (let d = 1; d <= last; d++) {
+        const date = dkey(agYear, agMonth, d);
+        const count = agTurnos.filter(t => t.fecha === date && t.estado === 'agendado').length;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'relative flex aspect-square flex-col items-center justify-center rounded-2xl text-sm font-medium transition ' +
+          (date === agSel
+            ? 'bg-sage-600 text-cream'
+            : count
+              ? 'bg-sage-300/60 text-sage-ink hover:bg-sage-400/60'
+              : 'text-sage-800 hover:bg-sage-200/60') +
+          (date === todayKey ? ' ring-2 ring-sage-400' : '');
+        const num = document.createElement('span');
+        num.textContent = d;
+        btn.appendChild(num);
+        if (count) {
+          const c = document.createElement('span');
+          c.className = 'text-[10px] leading-none ' + (date === agSel ? 'text-cream/90' : 'text-sage-700');
+          c.textContent = count;
+          btn.appendChild(c);
+        }
+        btn.addEventListener('click', () => { agSel = date; renderAgCal(); renderDay(); });
+        grid.appendChild(btn);
+      }
+    }
+
+    function fechaLargaAdm(date) {
+      const [y, m, d] = date.split('-').map(Number);
+      return `${DIAS_SEM[new Date(y, m - 1, d).getDay()]} ${d} de ${MESES[m - 1]}`;
+    }
+
+    function renderDay() {
+      const fl = fechaLargaAdm(agSel);
+      $('dayTitle').textContent = fl.charAt(0).toUpperCase() + fl.slice(1);
+      const list = $('dayList');
+      list.textContent = '';
+      const dayTurnos = agTurnos.filter(t => t.fecha === agSel).sort((a, b) => a.hora.localeCompare(b.hora));
+
+      if (!dayTurnos.length) {
+        const p = document.createElement('p');
+        p.className = 'text-sm font-light text-sage-600';
+        p.textContent = 'No hay turnos para este día.';
+        list.appendChild(p);
+        return;
+      }
+
+      dayTurnos.forEach(t => {
+        const cancelado = t.estado === 'cancelado';
+        const [h, m] = t.hora.split(':').map(Number);
+        const tot = h * 60 + m + (t.duracion || defaultDur);
+        const horaFin = `${pad2(Math.floor(tot / 60) % 24)}:${pad2(tot % 60)}`;
+
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl border border-sage-200 bg-cream-deep/60 p-4' + (cancelado ? ' opacity-55' : '');
+
+        const top = document.createElement('div');
+        top.className = 'flex items-start justify-between gap-2';
+        const left = document.createElement('div');
+        const hora = document.createElement('p');
+        hora.className = 'text-sm font-semibold text-sage-ink' + (cancelado ? ' line-through' : '');
+        hora.textContent = `${t.hora} – ${horaFin} h`;
+        const nom = document.createElement('p');
+        nom.className = 'text-sm font-medium';
+        nom.textContent = t.nombre;
+        left.append(hora, nom);
+
+        const right = document.createElement('div');
+        right.className = 'flex shrink-0 items-center gap-2';
+        const chip = document.createElement('span');
+        chip.className = 'rounded-full bg-sage-300/70 px-2.5 py-1 text-[10px] font-medium uppercase tracking-wide text-sage-800';
+        chip.textContent = cancelado ? 'cancelado' : t.modalidad;
+        right.appendChild(chip);
+        if (!cancelado) {
+          const del = document.createElement('button');
+          del.className = 'rounded-full border border-sage-300 px-3 py-1.5 text-xs font-medium text-sage-700 transition hover:border-red-300 hover:bg-red-50 hover:text-red-600';
+          del.textContent = 'Cancelar';
+          del.addEventListener('click', () => cancelTurno(t));
+          right.appendChild(del);
+        }
+        top.append(left, right);
+        card.appendChild(top);
+
+        if (t.telefono) {
+          const tel = document.createElement('a');
+          tel.className = 'mt-1 inline-block text-xs font-light text-sage-700 underline';
+          tel.href = 'tel:' + t.telefono.replace(/[^\d+]/g, '');
+          tel.textContent = t.telefono;
+          card.appendChild(tel);
+        }
+        if (t.notas) {
+          const p = document.createElement('p');
+          p.className = 'mt-1.5 text-xs font-light text-sage-700';
+          p.textContent = t.notas;
+          card.appendChild(p);
+        }
+        list.appendChild(card);
+      });
+    }
+
+    async function cancelTurno(t) {
+      if (!confirm(`¿Cancelar el turno de ${t.nombre} (${t.hora} h)?`)) return;
+      try {
+        const r = await fetch(`${API}/agenda/turnos?id=${encodeURIComponent(t.id)}`, {
+          method: 'DELETE',
+          headers: { Authorization: 'Bearer ' + token() },
+        });
+        if (!r.ok) throw new Error();
+        await loadAgendaMonth();
+      } catch {
+        alert('No se pudo cancelar el turno.');
+      }
+    }
+
+    $('agPrev').addEventListener('click', () => { agMonth--; if (agMonth < 0) { agMonth = 11; agYear--; } loadAgendaMonth(); });
+    $('agNext').addEventListener('click', () => { agMonth++; if (agMonth > 11) { agMonth = 0; agYear++; } loadAgendaMonth(); });
+    $('agToday').addEventListener('click', () => {
+      const n = new Date();
+      agYear = n.getFullYear(); agMonth = n.getMonth();
+      agSel = dkey(agYear, agMonth, n.getDate());
+      loadAgendaMonth();
+    });
+
+    $('newTurno').addEventListener('click', () => {
+      $('turnoForm').classList.toggle('hidden');
+      $('t_error').classList.add('hidden');
+    });
+    $('cancelForm').addEventListener('click', () => $('turnoForm').classList.add('hidden'));
+
+    $('saveTurno').addEventListener('click', async () => {
+      const payload = {
+        fecha: agSel,
+        hora: $('t_hora').value,
+        duracion: Number($('t_duracion').value) || defaultDur,
+        nombre: $('t_nombre').value.trim(),
+        telefono: $('t_telefono').value.trim(),
+        modalidad: $('t_modalidad').value,
+        notas: $('t_notas').value.trim(),
+      };
+      const err = $('t_error');
+      err.classList.add('hidden');
+      if (!payload.hora || !payload.nombre) {
+        err.textContent = 'Hora y nombre son obligatorios.';
+        err.classList.remove('hidden');
+        return;
+      }
+      const btn = $('saveTurno');
+      btn.disabled = true;
+      try {
+        const r = await fetch(API + '/agenda/turnos', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token() },
+          body: JSON.stringify(payload),
+        });
+        const data = await r.json().catch(() => ({}));
+        if (r.status === 401) { localStorage.removeItem(TOKEN_KEY); showLogin(); return; }
+        if (!r.ok) {
+          err.textContent = data.error || 'No se pudo agendar.';
+          err.classList.remove('hidden');
+          return;
+        }
+        $('turnoForm').classList.add('hidden');
+        ['t_hora', 't_nombre', 't_telefono', 't_notas'].forEach(id => { $(id).value = ''; });
+        await loadAgendaMonth();
+      } catch {
+        err.textContent = 'Error de conexión.';
+        err.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    $('copyLink').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText($('shareUrl').value);
+      } catch {
+        $('shareUrl').select();
+        document.execCommand('copy');
+      }
+      $('copyLink').textContent = '✓ Copiado';
+      setTimeout(() => { $('copyLink').textContent = 'Copiar'; }, 2000);
+    });
+    $('shareWa').addEventListener('click', () => {
+      const msg = encodeURIComponent('Sacá tu turno con la Lic. Inés Lopez Medina acá: ' + $('shareUrl').value);
+      window.open('https://wa.me/?text=' + msg, '_blank', 'noopener');
     });
 
     // ── Inicio ───────────────────────────────────────────────────

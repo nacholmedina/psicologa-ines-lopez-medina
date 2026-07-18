@@ -4,10 +4,16 @@ Sitio web de la Lic. Inés Lopez Medina (Río Cuarto, Córdoba) con panel de
 administración PWA para editar todos los textos y datos de contacto.
 
 - `index.html` — landing pública (español, responsive, estética de sus tarjetas/flyers)
-- `admin/` — panel PWA (login con JWT; edita textos, servicios, contacto, ubicación)
-- `api/` — endpoints (`/api/auth/login`, `/api/content`)
+- `turnos.html` — página pública de reserva de turnos (`/turnos`): calendario → horario → datos
+- `admin/` — panel PWA (login con JWT) con tres pestañas:
+  - **Contenido**: edita todos los textos, servicios, contacto y ubicación
+  - **Agenda**: calendario de turnos, agendado manual, cancelación y link para compartir
+  - **Disponibilidad**: franjas semanales (con modalidad online/presencial por franja), duración del turno, ventana de reservas y días libres
+- `api/` — endpoints (`/api/auth/login`, `/api/content`, `/api/agenda/*`)
 - `server.mjs` — servidor Node único: estáticos + API
-- El contenido editado se guarda en `data/content.json` (o R2 si se configura)
+- Datos en archivos locales: `data/content.json` (textos) y `data/agenda.json`
+  (disponibilidad + turnos). La lógica de turnos está adaptada del sistema de
+  booking de Wellvio (slots por franjas, chequeo de superposición, hora local AR).
 
 ## Desarrollo local
 
@@ -73,5 +79,6 @@ sudo certbot --nginx -d psicologaineslopezmedina.com.ar -d www.psicologaineslope
 
 ### Backup
 
-Todo el contenido editable vive en `data/content.json` — basta con respaldar
-ese archivo (y `.env`).
+Todo lo editable vive en `data/` (`content.json` con los textos y
+`agenda.json` con disponibilidad y turnos) — basta con respaldar esa
+carpeta (y `.env`).

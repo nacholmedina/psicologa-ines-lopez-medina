@@ -34,6 +34,14 @@ const API_ROUTES = {
   'GET /api/content': './api/content/index.js',
   'PUT /api/content': './api/content/index.js',
   'POST /api/content': './api/content/index.js',
+  'GET /api/agenda/slots': './api/agenda/slots.js',
+  'GET /api/agenda/dias': './api/agenda/dias.js',
+  'POST /api/agenda/reservar': './api/agenda/reservar.js',
+  'GET /api/agenda/settings': './api/agenda/settings.js',
+  'PUT /api/agenda/settings': './api/agenda/settings.js',
+  'GET /api/agenda/turnos': './api/agenda/turnos.js',
+  'POST /api/agenda/turnos': './api/agenda/turnos.js',
+  'DELETE /api/agenda/turnos': './api/agenda/turnos.js',
 };
 
 function wrapRes(res) {
@@ -79,6 +87,7 @@ const server = http.createServer(async (req, res) => {
     file = decodeURIComponent(
       pathname === '/' ? '/index.html'
       : (pathname === '/admin' || pathname === '/admin/') ? '/admin/index.html'
+      : (pathname === '/turnos' || pathname === '/turnos/') ? '/turnos.html'
       : pathname
     );
   } catch { res.statusCode = 400; return res.end(); }
